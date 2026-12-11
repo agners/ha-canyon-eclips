@@ -1,0 +1,57 @@
+{
+  "config": {
+    "flow_title": "Canyon ECLIPS ({address})",
+    "step": {
+      "user": {
+        "description": "Select the bike to set up.",
+        "data": {
+          "address": "Bike"
+        }
+      },
+      "pair": {
+        "title": "Pair with your bike",
+        "description": "Enter the last 6 digits of the ECLIPS system serial number of {address}. You can find it on the bike's frame and on the front of the Quick Start Guide. The bike can be paired with up to 3 devices.",
+        "data": {
+          "passkey": "Passkey"
+        }
+      }
+    },
+    "error": {
+      "invalid_passkey": "The passkey must be exactly 6 digits.",
+      "pairing_failed": "Pairing failed. Check the passkey and make sure the bike is awake and close to a local Bluetooth adapter.",
+      "cannot_connect": "Could not connect to the bike."
+    },
+    "abort": {
+      "already_configured": "This bike is already set up.",
+      "no_devices_found": "No Canyon ECLIPS system found. Make sure the bike is awake and in Bluetooth range."
+    }
+  },
+  "entity": {
+    "button": {
+      "update": {
+        "name": "Update"
+      }
+    },
+    "light": {
+      "front_light": {
+        "name": "Front light"
+      },
+      "rear_light": {
+        "name": "Rear light"
+      }
+    },
+    "sensor": {
+      "battery_voltage": {
+        "name": "Battery voltage"
+      },
+      "battery_current": {
+        "name": "Battery current"
+      }
+    },
+    "binary_sensor": {
+      "usb": {
+        "name": "USB power"
+      }
+    }
+  }
+}
