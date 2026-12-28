@@ -1,5 +1,5 @@
 pytest-homeassistant-custom-component
-canyon-eclips-ble==0.2.1
+canyon-eclips-ble==0.2.2
 # requirements of Home Assistant's bluetooth and usb integrations
 bleak==2.1.1
 bleak-retry-connector==4.4.3
