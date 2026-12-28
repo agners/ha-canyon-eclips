@@ -1,0 +1,9 @@
+{
+  "entity": {
+    "button": {
+      "update": {
+        "default": "mdi:bluetooth-connect"
+      }
+    }
+  }
+}
