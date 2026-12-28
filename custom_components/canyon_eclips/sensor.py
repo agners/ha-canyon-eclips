@@ -48,7 +48,8 @@ SENSORS: tuple[EclipsSensorDescription, ...] = (
         suggested_display_precision=2,
         state_class=SensorStateClass.MEASUREMENT,
         entity_category=EntityCategory.DIAGNOSTIC,
-        value_fn=lambda state: state.battery_voltage_mv,
+        # Frozen while the bike sleeps; report unknown rather than a stale value.
+        value_fn=lambda s: None if s.measurements_live is False else s.battery_voltage_mv,
     ),
     EclipsSensorDescription(
         key="battery_current",
@@ -57,7 +58,8 @@ SENSORS: tuple[EclipsSensorDescription, ...] = (
         native_unit_of_measurement=UnitOfElectricCurrent.MILLIAMPERE,
         state_class=SensorStateClass.MEASUREMENT,
         entity_category=EntityCategory.DIAGNOSTIC,
-        value_fn=lambda state: state.battery_current_ma,
+        # Frozen while the bike sleeps; report unknown rather than a stale value.
+        value_fn=lambda s: None if s.measurements_live is False else s.battery_current_ma,
     ),
 )
 

@@ -3,7 +3,7 @@
 from unittest.mock import patch
 
 import pytest
-from canyon_eclips_ble import EclipsConnectionError
+from canyon_eclips_ble import EclipsConnectionError, EclipsState
 from homeassistant.config_entries import ConfigEntryState
 from homeassistant.core import HomeAssistant
 from homeassistant.exceptions import HomeAssistantError
@@ -61,6 +61,25 @@ async def test_passive_battery_then_on_demand(hass: HomeAssistant, mock_device) 
     assert hass.states.get("binary_sensor.canyon_eclips_usb_power").state == "on"
     assert hass.states.get("light.canyon_eclips_front_light").state == "off"
     assert hass.states.get("light.canyon_eclips_rear_light").state == "off"
+
+
+async def test_asleep_measurements_unknown(hass: HomeAssistant, mock_device) -> None:
+    """While the bike sleeps (Chg: 255) charging and live readings read unknown."""
+    asleep = EclipsState.from_text(
+        "Chg: 255, 0\niBat: -7 mA\nVBat: 8361 mV\nSOC: 95%\nUSB: 0\n"
+        "FL: 0\nRL: 0\nPower State: 1\n"
+    )
+    mock_device.update.side_effect = None
+    mock_device.update.return_value = asleep
+
+    await _setup(hass)
+    await _press_update(hass)
+
+    assert hass.states.get("binary_sensor.canyon_eclips_charging").state == "unknown"
+    assert hass.states.get("sensor.canyon_eclips_battery_current").state == "unknown"
+    assert hass.states.get("sensor.canyon_eclips_battery_voltage").state == "unknown"
+    # SOC still comes through (live fuel gauge).
+    assert hass.states.get("sensor.canyon_eclips_battery").state == "95"
 
 
 async def test_light_control(hass: HomeAssistant, mock_device) -> None:
