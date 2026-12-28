@@ -3,6 +3,10 @@
   "name": "Canyon ECLIPS",
   "bluetooth": [
     {
+      "service_uuid": "8d53dc1d-1db7-4cd3-868b-8a527460aa84",
+      "connectable": true
+    },
+    {
       "local_name": "Canyon Power Supply",
       "connectable": true
     }
