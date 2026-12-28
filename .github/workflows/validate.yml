@@ -22,6 +22,9 @@ jobs:
       - uses: hacs/action@main
         with:
           category: integration
+          # Skip the brands check: the integration is not (yet) submitted to the
+          # home-assistant/brands repository. Remove once brand assets are added.
+          ignore: brands
 
   tests:
     runs-on: ubuntu-latest
